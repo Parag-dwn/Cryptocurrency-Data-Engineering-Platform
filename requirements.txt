@@ -1,0 +1,89 @@
+pandas
+numpy
+pyarrow
+
+# Data Validation
+great-expectations
+pydantic
+pydantic-settings
+
+# Database
+sqlalchemy
+psycopg2-binary
+alembic
+
+# Time Series & Machine Learning
+scikit-learn
+statsmodels
+prophet
+xgboost
+lightgbm
+tensorflow
+
+# Visualization
+matplotlib
+seaborn
+plotly
+bokeh
+
+# API Framework
+fastapi
+uvicorn[standard]
+pydantic
+python-multipart
+jinja2
+
+# AI Integration
+anthropic
+openai
+langchain
+langchain-community
+
+# Utilities
+python-dotenv
+pyyaml
+requests
+tqdm
+click
+
+# Logging & Monitoring
+loguru
+python-json-logger
+sentry-sdk
+
+# Testing
+pytest
+pytest-cov
+pytest-asyncio
+pytest-mock
+httpx
+
+# Code Quality
+black
+flake8
+isort
+mypy
+pylint
+
+# Documentation
+mkdocs
+mkdocs-material
+pdoc3
+
+# Jupyter
+jupyter
+ipykernel
+ipywidgets
+notebook
+
+# Additional Utilities
+joblib
+schedule
+redis
+celery
+python-dateutil
+holidays
+
+# Performance
+numba
+dask

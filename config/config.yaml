@@ -1,0 +1,428 @@
+# ===============================================
+# Cryptocurrency Analytics Platform
+# Main Configuration File
+# ===============================================
+
+# Application Settings
+app:
+  name: "Crypto Analytics Platform"
+  version: "1.0.0"
+  environment: "development"  # development, staging, production
+  debug: false
+
+# Data Configuration
+data:
+  raw_path: "./data/raw"
+  processed_path: "./data/processed"
+  features_path: "./data/features"
+  models_path: "./data/models"
+  reports_path: "./reports"
+  
+  # File formats
+  default_format: "csv"
+  compression: null  # gzip, bz2, xz, or null
+  
+  # Data retention (days)
+  retention_days: 365
+  
+  # Supported cryptocurrencies
+  cryptocurrencies:
+    - bitcoin
+    - ethereum
+    - binancecoin
+    - solana
+    - cardano
+    - ripple
+    - dogecoin
+    - polygon
+    - avalanche
+    - polkadot
+    - chainlink
+    - uniswap
+    - shiba-inu
+    - litecoin
+    - cosmos
+    - stellar
+    - monero
+    - ethereum-classic
+    - tron
+    - algorand
+
+# Data Processing Configuration
+processing:
+  # Missing value handling
+  handle_missing: "forward_fill"  # forward_fill, backward_fill, interpolate, drop
+  interpolation_method: "linear"  # linear, polynomial, spline
+  
+  # Outlier detection
+  outlier_detection: true
+  outlier_method: "iqr"  # iqr, zscore, isolation_forest
+  outlier_threshold: 1.5
+  
+  # Date formatting
+  date_format: "%Y-%m-%d"
+  timezone: "UTC"
+  
+  # Duplicate handling
+  duplicate_handling: "first"  # first, last, drop
+  
+  # Data validation
+  validate_schema: true
+  validate_ranges: true
+  min_data_points: 30
+
+# Feature Engineering Configuration
+feature_engineering:
+  # Technical indicators
+  technical_indicators:
+    moving_averages:
+      - sma_7
+      - sma_21
+      - sma_50
+      - sma_200
+      - ema_12
+      - ema_26
+      - ema_50
+    
+    momentum:
+      - rsi_14
+      - rsi_21
+      - macd
+      - stochastic
+      - momentum_10
+    
+    volatility:
+      - bollinger_bands
+      - atr_14
+      - historical_volatility_30
+      - keltner_channels
+    
+    volume:
+      - volume_sma_20
+      - volume_ratio
+      - obv  # On-Balance Volume
+      - vwap  # Volume Weighted Average Price
+  
+  # Lag features
+  lag_features:
+    enabled: true
+    lags: [1, 2, 3, 7, 14, 21, 30]
+    columns: ["Close", "Volume", "Daily_Return"]
+  
+  # Rolling window features
+  rolling_features:
+    enabled: true
+    windows: [7, 14, 30, 60, 90]
+    aggregations: ["mean", "std", "min", "max", "median"]
+    columns: ["Close", "Volume"]
+  
+  # Time-based features
+  time_features:
+    enabled: true
+    include:
+      - year
+      - month
+      - day
+      - day_of_week
+      - day_of_year
+      - quarter
+      - is_month_start
+      - is_month_end
+      - is_quarter_start
+      - is_quarter_end
+
+# Database Configuration
+database:
+  type: "postgresql"  # postgresql, mysql, sqlite
+  host: "${DB_HOST}"
+  port: "${DB_PORT}"
+  name: "${DB_NAME}"
+  user: "${DB_USER}"
+  password: "${DB_PASSWORD}"
+  
+  # Connection pool
+  pool_size: 5
+  max_overflow: 10
+  pool_timeout: 30
+  pool_recycle: 3600
+  
+  # Query optimization
+  echo: false
+  query_timeout: 30
+  
+  # Indexes
+  create_indexes: true
+  index_columns:
+    - ["crypto_name", "date"]
+    - ["date"]
+    - ["crypto_name"]
+
+# Machine Learning Configuration
+models:
+  # Data splitting
+  train_test_split: 0.8
+  validation_split: 0.1
+  time_series_split: true
+  
+  # Cross-validation
+  cross_validation:
+    enabled: true
+    n_splits: 5
+    shuffle: false
+  
+  # Random seed for reproducibility
+  random_seed: 42
+  
+  # Algorithms to train
+  algorithms:
+    linear_regression:
+      enabled: true
+      normalize: true
+    
+    ridge_regression:
+      enabled: true
+      alpha: 1.0
+    
+    lasso_regression:
+      enabled: true
+      alpha: 0.1
+    
+    random_forest:
+      enabled: true
+      n_estimators: 100
+      max_depth: 10
+      min_samples_split: 5
+      min_samples_leaf: 2
+    
+    gradient_boosting:
+      enabled: true
+      n_estimators: 100
+      learning_rate: 0.1
+      max_depth: 5
+    
+    xgboost:
+      enabled: true
+      n_estimators: 100
+      max_depth: 5
+      learning_rate: 0.1
+      subsample: 0.8
+      colsample_bytree: 0.8
+    
+    lstm:
+      enabled: false
+      units: 50
+      epochs: 50
+      batch_size: 32
+    
+    prophet:
+      enabled: false
+      seasonality_mode: "multiplicative"
+  
+  # Feature selection
+  feature_selection:
+    enabled: true
+    method: "importance"  # importance, correlation, mutual_info
+    n_features: 50
+  
+  # Hyperparameter tuning
+  hyperparameter_tuning:
+    enabled: false
+    method: "grid_search"  # grid_search, random_search, bayesian
+    cv_folds: 3
+  
+  # Model persistence
+  save_models: true
+  model_format: "joblib"  # joblib, pickle, onnx
+
+# Analytics Configuration
+analytics:
+  # EDA settings
+  eda:
+    generate_plots: true
+    plot_format: "png"
+    plot_dpi: 300
+    max_plots: 50
+  
+  # Time series analysis
+  time_series:
+    stationarity_test: true
+    seasonal_decomposition: true
+    autocorrelation_lags: 40
+  
+  # Correlation analysis
+  correlation:
+    method: "pearson"  # pearson, spearman, kendall
+    threshold: 0.8
+  
+  # Risk metrics
+  risk_metrics:
+    - sharpe_ratio
+    - sortino_ratio
+    - max_drawdown
+    - var  # Value at Risk
+    - cvar  # Conditional Value at Risk
+    - beta
+    - alpha
+
+# API Configuration
+api:
+  host: "${API_HOST}"
+  port: "${API_PORT}"
+  reload: "${API_RELOAD}"
+  workers: "${API_WORKERS}"
+  
+  # CORS settings
+  cors:
+    enabled: true
+    allow_origins: ["*"]
+    allow_methods: ["*"]
+    allow_headers: ["*"]
+  
+  # Rate limiting
+  rate_limiting:
+    enabled: true
+    requests_per_minute: 60
+  
+  # Authentication
+  authentication:
+    enabled: false
+    type: "bearer"  # bearer, api_key, oauth2
+  
+  # API documentation
+  docs:
+    enabled: true
+    openapi_url: "/openapi.json"
+    docs_url: "/docs"
+    redoc_url: "/redoc"
+
+# MCP Server Configuration
+mcp:
+  enabled: "${MCP_ENABLED}"
+  host: "${MCP_SERVER_HOST}"
+  port: "${MCP_SERVER_PORT}"
+  
+  # Tools configuration
+  tools:
+    - get_crypto_summary
+    - analyze_price_trend
+    - compare_cryptos
+    - get_correlation
+    - predict_price
+  
+  # Agentic AI
+  agentic_ai:
+    enabled: true
+    model: "claude-sonnet-4-20250514"
+    max_tokens: 2000
+    temperature: 0.7
+
+# Logging Configuration
+logging:
+  level: "${LOG_LEVEL}"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "${LOG_FILE}"
+  
+  # Log rotation
+  rotation:
+    enabled: true
+    max_bytes: 10485760  # 10 MB
+    backup_count: 5
+  
+  # Structured logging
+  structured: true
+  json_format: false
+  
+  # Log levels by module
+  module_levels:
+    sqlalchemy: "WARNING"
+    uvicorn: "INFO"
+    fastapi: "INFO"
+
+# Monitoring & Alerts
+monitoring:
+  # Metrics collection
+  metrics:
+    enabled: false
+    port: 9090
+    path: "/metrics"
+  
+  # Health checks
+  health_checks:
+    enabled: true
+    interval_seconds: 60
+  
+  # Alerts
+  alerts:
+    enabled: false
+    channels:
+      - email
+      - slack
+    
+    thresholds:
+      error_rate: 0.05
+      response_time: 1000  # ms
+      cpu_usage: 80  # percent
+      memory_usage: 80  # percent
+
+# Performance Optimization
+performance:
+  # Caching
+  cache:
+    enabled: false
+    backend: "redis"  # redis, memory
+    ttl: 3600  # seconds
+  
+  # Parallel processing
+  parallel_processing:
+    enabled: true
+    n_jobs: -1  # -1 uses all available cores
+  
+  # Batch processing
+  batch_size: 1000
+  
+  # Query optimization
+  query_optimization:
+    use_indexes: true
+    query_cache: true
+
+# Scheduling
+scheduling:
+  # Automated tasks
+  tasks:
+    data_update:
+      enabled: false
+      schedule: "0 0 * * *"  # Daily at midnight
+    
+    model_retraining:
+      enabled: false
+      schedule: "0 0 * * 0"  # Weekly on Sunday
+    
+    report_generation:
+      enabled: false
+      schedule: "0 8 * * 1"  # Monday at 8 AM
+  
+  # Task queue
+  task_queue:
+    backend: "celery"
+    broker: "redis://localhost:6379/0"
+
+# Backup & Recovery
+backup:
+  enabled: false
+  destination: "./backups"
+  schedule: "0 2 * * *"  # Daily at 2 AM
+  retention_days: 30
+  compress: true
+
+# Testing
+testing:
+  # Test data
+  test_data_path: "./tests/data"
+  
+  # Coverage
+  coverage:
+    min_coverage: 80
+    fail_under: 70
+  
+  # Mock external services
+  mock_external_services: true
